@@ -1,0 +1,116 @@
+fitur,keputusan,alasan,penurunan_pr_auc,fold,konfigurasi
+amount,dipertahankan,permutation importance,0.215660262826743,1,C
+type,dipertahankan,permutation importance,0.20084408098539452,1,C
+jam_sin,dipertahankan,permutation importance,0.005779189839954772,1,C
+jam_cos,dipertahankan,permutation importance,0.003438201585216331,1,C
+dest_n_sebelum,dipertahankan,permutation importance,0.0710733109436534,1,C
+dest_baru,dihapus,permutation importance di bawah ambang,-0.0016366487381943295,1,C
+orig_n_sebelum,dihapus,nyaris konstan (99.9809% satu nilai),,1,D
+dest_n_24jam,dihapus,redundan dengan dest_n_sebelum (|rho|=0.983),,1,D
+amount,dipertahankan,permutation importance,0.1833199898502603,1,D
+type,dipertahankan,permutation importance,0.10395816598690259,1,D
+jam_sin,dipertahankan,permutation importance,0.006512907726039759,1,D
+jam_cos,dihapus,permutation importance di bawah ambang,-0.005332289058671345,1,D
+dest_n_sebelum,dipertahankan,permutation importance,0.036315651230934116,1,D
+dest_baru,dihapus,permutation importance di bawah ambang,0.0,1,D
+dest_total_sebelum,dipertahankan,permutation importance,0.016569736931178414,1,D
+dest_rata_sebelum,dipertahankan,permutation importance,0.02483828175423805,1,D
+rasio_amount_dest,dipertahankan,permutation importance,0.005524739725701694,1,D
+dest_jeda,dipertahankan,permutation importance,0.011032225459254094,1,D
+dest_n_transfer_sebelum,dihapus,permutation importance di bawah ambang,0.0002851776907243179,1,D
+dest_n_cashout_sebelum,dipertahankan,permutation importance,0.0049965100018736774,1,D
+volume_step_lalu,dihapus,permutation importance di bawah ambang,0.0015030982407252351,1,D
+volume_24jam_lalu,dihapus,permutation importance di bawah ambang,-0.00010494994304519056,1,D
+amount_rel_tipe,dipertahankan,permutation importance,0.1873473028237563,1,D
+amount,dipertahankan,permutation importance,0.39146999105259844,2,C
+type,dipertahankan,permutation importance,0.29704586059213,2,C
+jam_sin,dipertahankan,permutation importance,0.1862645783724426,2,C
+jam_cos,dipertahankan,permutation importance,0.21489569358592298,2,C
+dest_n_sebelum,dipertahankan,permutation importance,0.20925399818730148,2,C
+dest_baru,dihapus,permutation importance di bawah ambang,-0.0007495307733858536,2,C
+orig_n_sebelum,dihapus,nyaris konstan (99.9615% satu nilai),,2,D
+amount,dipertahankan,permutation importance,0.14979286041323162,2,D
+type,dipertahankan,permutation importance,0.12247440011232473,2,D
+jam_sin,dipertahankan,permutation importance,0.3068611460190065,2,D
+jam_cos,dipertahankan,permutation importance,0.0705636543140694,2,D
+dest_n_sebelum,dipertahankan,permutation importance,0.038081223522990294,2,D
+dest_baru,dihapus,permutation importance di bawah ambang,0.0,2,D
+dest_total_sebelum,dipertahankan,permutation importance,0.03825376232908756,2,D
+dest_rata_sebelum,dipertahankan,permutation importance,0.014303562659557012,2,D
+rasio_amount_dest,dipertahankan,permutation importance,0.005385752611928529,2,D
+dest_jeda,dipertahankan,permutation importance,0.03408516755349975,2,D
+dest_n_transfer_sebelum,dipertahankan,permutation importance,0.004943455031280279,2,D
+dest_n_cashout_sebelum,dipertahankan,permutation importance,0.021964764644513135,2,D
+dest_n_24jam,dihapus,permutation importance di bawah ambang,-0.0003502951111470735,2,D
+volume_step_lalu,dipertahankan,permutation importance,0.5210188959927728,2,D
+volume_24jam_lalu,dipertahankan,permutation importance,0.002661480926521113,2,D
+amount_rel_tipe,dipertahankan,permutation importance,0.11025907612014313,2,D
+amount,dipertahankan,permutation importance,0.3341895645908135,3,C
+type,dipertahankan,permutation importance,0.2511100403506323,3,C
+jam_sin,dipertahankan,permutation importance,0.14091490724932904,3,C
+jam_cos,dipertahankan,permutation importance,0.1566300251802835,3,C
+dest_n_sebelum,dipertahankan,permutation importance,0.1816093547415576,3,C
+dest_baru,dihapus,permutation importance di bawah ambang,-0.0008182869159661932,3,C
+orig_n_sebelum,dihapus,nyaris konstan (99.9397% satu nilai),,3,D
+amount,dipertahankan,permutation importance,0.11934199568670906,3,D
+type,dipertahankan,permutation importance,0.17201453067844272,3,D
+jam_sin,dipertahankan,permutation importance,0.09914416815767739,3,D
+jam_cos,dipertahankan,permutation importance,0.2532281862712219,3,D
+dest_n_sebelum,dipertahankan,permutation importance,0.031299324592523915,3,D
+dest_baru,dihapus,permutation importance di bawah ambang,0.0,3,D
+dest_total_sebelum,dipertahankan,permutation importance,0.02255552409547527,3,D
+dest_rata_sebelum,dipertahankan,permutation importance,0.0027252092289264396,3,D
+rasio_amount_dest,dihapus,permutation importance di bawah ambang,0.0017862850635507004,3,D
+dest_jeda,dipertahankan,permutation importance,0.028606341586191537,3,D
+dest_n_transfer_sebelum,dihapus,permutation importance di bawah ambang,0.001239289559013368,3,D
+dest_n_cashout_sebelum,dipertahankan,permutation importance,0.010401463106422629,3,D
+dest_n_24jam,dihapus,permutation importance di bawah ambang,0.0008006251383377849,3,D
+volume_step_lalu,dipertahankan,permutation importance,0.4006963280097356,3,D
+volume_24jam_lalu,dipertahankan,permutation importance,0.0021659949049184593,3,D
+amount_rel_tipe,dipertahankan,permutation importance,0.08334452729060958,3,D
+amount,dipertahankan,permutation importance,0.398747400136368,4,C
+type,dipertahankan,permutation importance,0.322008534879128,4,C
+jam_sin,dipertahankan,permutation importance,0.15891625467803916,4,C
+jam_cos,dipertahankan,permutation importance,0.2315953821859206,4,C
+dest_n_sebelum,dipertahankan,permutation importance,0.21463007411993917,4,C
+dest_baru,dihapus,permutation importance di bawah ambang,0.00018058837965454858,4,C
+orig_n_sebelum,dihapus,nyaris konstan (99.9190% satu nilai),,4,D
+amount,dipertahankan,permutation importance,0.20437774943381068,4,D
+type,dipertahankan,permutation importance,0.17921673782766567,4,D
+jam_sin,dipertahankan,permutation importance,0.2028080998554567,4,D
+jam_cos,dipertahankan,permutation importance,0.3020313859985784,4,D
+dest_n_sebelum,dipertahankan,permutation importance,0.06915333771550199,4,D
+dest_baru,dihapus,permutation importance di bawah ambang,0.0,4,D
+dest_total_sebelum,dipertahankan,permutation importance,0.0336108205258883,4,D
+dest_rata_sebelum,dipertahankan,permutation importance,0.006161624379887691,4,D
+rasio_amount_dest,dipertahankan,permutation importance,0.0036428365286388007,4,D
+dest_jeda,dipertahankan,permutation importance,0.005220859884665381,4,D
+dest_n_transfer_sebelum,dihapus,permutation importance di bawah ambang,0.0006057814761789015,4,D
+dest_n_cashout_sebelum,dipertahankan,permutation importance,0.012089954135416173,4,D
+dest_n_24jam,dihapus,permutation importance di bawah ambang,-0.00017832071878098876,4,D
+volume_step_lalu,dipertahankan,permutation importance,0.4592381058865163,4,D
+volume_24jam_lalu,dihapus,permutation importance di bawah ambang,-0.0016881316224055716,4,D
+amount_rel_tipe,dipertahankan,permutation importance,0.1592770992284192,4,D
+amount,dipertahankan,permutation importance,0.2974849627137979,5,C
+type,dipertahankan,permutation importance,0.2664080624379695,5,C
+jam_sin,dipertahankan,permutation importance,0.09104376288165912,5,C
+jam_cos,dipertahankan,permutation importance,0.10257556535844725,5,C
+dest_n_sebelum,dipertahankan,permutation importance,0.13744024561844437,5,C
+dest_baru,dihapus,permutation importance di bawah ambang,-0.001598050335082794,5,C
+orig_n_sebelum,dihapus,nyaris konstan (99.9012% satu nilai),,5,D
+dest_n_cashout_sebelum,dihapus,redundan dengan dest_n_sebelum (|rho|=0.950),,5,D
+amount,dipertahankan,permutation importance,0.1391581108128095,5,D
+type,dipertahankan,permutation importance,0.10097506617855019,5,D
+jam_sin,dipertahankan,permutation importance,0.09893937156899572,5,D
+jam_cos,dipertahankan,permutation importance,0.3197200838026974,5,D
+dest_n_sebelum,dipertahankan,permutation importance,0.006218937059434992,5,D
+dest_baru,dihapus,permutation importance di bawah ambang,0.0,5,D
+dest_total_sebelum,dipertahankan,permutation importance,0.027278860544439416,5,D
+dest_rata_sebelum,dipertahankan,permutation importance,0.008966852098693448,5,D
+rasio_amount_dest,dipertahankan,permutation importance,0.015199978274323067,5,D
+dest_jeda,dipertahankan,permutation importance,0.023765377091583384,5,D
+dest_n_transfer_sebelum,dihapus,permutation importance di bawah ambang,0.0010027594980579664,5,D
+dest_n_24jam,dihapus,permutation importance di bawah ambang,8.437834132143014e-05,5,D
+volume_step_lalu,dipertahankan,permutation importance,0.33942537546524815,5,D
+volume_24jam_lalu,dihapus,permutation importance di bawah ambang,-0.011658918561362327,5,D
+amount_rel_tipe,dipertahankan,permutation importance,0.08639479093058461,5,D

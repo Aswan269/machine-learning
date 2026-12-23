@@ -1,0 +1,18 @@
+fitur,keputusan,alasan,penurunan_pr_auc
+dest_n_cashout_sebelum,dihapus,redundan dengan dest_n_sebelum (|rho|=0.951),
+amount,dipertahankan,permutation importance,0.12738077668081688
+type,dipertahankan,permutation importance,0.1525743255975218
+jam_sin,dipertahankan,permutation importance,0.11015526807809692
+jam_cos,dipertahankan,permutation importance,0.3558049218544058
+dest_n_sebelum,dipertahankan,permutation importance,0.0033355639953826844
+dest_baru,dihapus,permutation importance di bawah ambang,0.0
+dest_total_sebelum,dipertahankan,permutation importance,0.0312943711582707
+dest_rata_sebelum,dihapus,permutation importance di bawah ambang,0.001954685903737119
+rasio_amount_dest,dipertahankan,permutation importance,0.016167154457021205
+dest_jeda,dipertahankan,permutation importance,0.0221521778557937
+dest_n_transfer_sebelum,dihapus,permutation importance di bawah ambang,0.000588614806974197
+dest_n_24jam,dihapus,permutation importance di bawah ambang,0.0006282080304364612
+orig_n_sebelum,dihapus,permutation importance di bawah ambang,0.0
+volume_step_lalu,dipertahankan,permutation importance,0.3815900216176526
+volume_24jam_lalu,dihapus,permutation importance di bawah ambang,-0.00042831292977338895
+amount_rel_tipe,dipertahankan,permutation importance,0.1070795406800159

@@ -1,0 +1,23 @@
+{
+ "konfigurasi": "B Engineered",
+ "alasan": "PR-AUC rata-rata tertinggi pada HGB dan lebih baik daripada fitur S1 di kelima fold; seleksi lanjutan (D) menurunkan skor",
+ "fitur": [
+  "amount",
+  "type",
+  "jam_sin",
+  "jam_cos",
+  "dest_n_sebelum",
+  "dest_baru",
+  "dest_total_sebelum",
+  "dest_rata_sebelum",
+  "rasio_amount_dest",
+  "dest_jeda",
+  "dest_n_transfer_sebelum",
+  "dest_n_cashout_sebelum",
+  "dest_n_24jam",
+  "orig_n_sebelum",
+  "volume_step_lalu",
+  "volume_24jam_lalu",
+  "amount_rel_tipe"
+ ]
+}

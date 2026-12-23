@@ -1,0 +1,39 @@
+{
+  "project_id": "B12",
+  "model": "ET",
+  "nama_model": "Extra Trees",
+  "fitur": [
+    "amount",
+    "type",
+    "jam_sin",
+    "jam_cos",
+    "dest_n_sebelum",
+    "dest_baru",
+    "dest_total_sebelum",
+    "dest_rata_sebelum",
+    "rasio_amount_dest",
+    "dest_jeda",
+    "dest_n_transfer_sebelum",
+    "dest_n_cashout_sebelum",
+    "dest_n_24jam",
+    "orig_n_sebelum",
+    "volume_step_lalu",
+    "volume_24jam_lalu",
+    "amount_rel_tipe"
+  ],
+  "hyperparameter": {
+    "min_samples_leaf": 5,
+    "max_samples": 0.2,
+    "max_features": 0.7,
+    "max_depth": 20,
+    "criterion": "entropy"
+  },
+  "hyperparameter_tetap": {
+    "n_estimators": 100,
+    "bootstrap": true,
+    "class_weight": null
+  },
+  "random_state": 42,
+  "alasan": "PR-AUC CV tertinggi (0,4753). Setara dengan soft voting (selisih 0,0036, galat baku 0,0125) tetapi hanya satu model dan dilatih sekitar tujuh kali lebih cepat. Unggul 0,0175 atas HGB (galat baku 0,0130). Kelemahannya: simpangan baku antarfold lebih besar daripada HGB dan soft voting.",
+  "ambang_keputusan": 0.2557240039653832
+}

@@ -1,119 +1,106 @@
-# Aktivitas Transaksi Digital yang Tidak Wajar
+# Deteksi Transaksi Fraud pada Mobile Money (PaySim)
 
-Deteksi transaksi fraud pada layanan *mobile money* dengan *machine learning* klasik.
-Dataset: PaySim. Repositori ini memuat luaran **UTS Milestone 1**.
-
-## Identitas
+Final Project Machine Learning (IF2116), Universitas Mikroskil.
 
 | | |
 |---|---|
-| **Project ID** | B12 |
-| **Kelompok** | Kelompok 3 |
-| **Anggota** | 1. Muhammad Aswan Taqiy (231112002)<br>2. Steven Raffael Antonius Sidauruk (231112060)<br>3. William Patar Wijaya Marpaung (231112393) |
+| Project ID | B12 |
+| Kelompok | Kelompok 3 |
+| Anggota | Muhammad Aswan Taqiy (231112002), Steven Raffael Antonius Sidauruk (231112060), William Patar Wijaya Marpaung (231112393) |
+| Repository | https://github.com/Aswan269/machine-learning |
+| Tujuan | Memberi skor risiko fraud saat transaksi diajukan, sebelum saldo berubah |
 
-## Deskripsi masalah
+## Permasalahan
 
-Layanan *mobile money* memproses jutaan transaksi, dan hanya sebagian sangat kecil yang merupakan penipuan. Pada dataset PaySim, fraud hanya 0.13% dari 6,362,620 transaksi. Skema yang disimulasikan: pelaku mengambil alih akun, memindahkan saldo ke akun lain (`TRANSFER`), lalu mencairkannya (`CASH_OUT`). Dana yang sudah keluar dari sistem sulit dipulihkan, sehingga deteksi harus terjadi **sebelum dana berpindah**.
-
-| | |
-|---|---|
-| **Tujuan** | Memberi skor risiko fraud pada setiap transaksi saat transaksi diajukan |
-| **Target** | `isFraud` (1 = fraud, 0 = normal) |
-| **Pendekatan** | Klasifikasi biner, *supervised learning* klasik |
-| **Lingkup** | Tipe `TRANSFER` dan `CASH_OUT`, satu-satunya tipe yang memuat fraud |
-| **Metrik utama** | PR-AUC, karena kelas positif sangat langka; akurasi tidak dipakai |
-
-Dua keputusan desain menentukan hasil proyek ini:
-
-1. **Empat kolom saldo tidak dipakai pada skenario utama.** Dokumentasi dataset menyatakan kolom `oldbalanceOrg`, `newbalanceOrig`, `oldbalanceDest`, dan `newbalanceDest` tidak boleh dipakai untuk deteksi fraud. EDA juga menunjukkan kolom ini membawa pola simulator: aturan satu baris `amount == oldbalanceOrg` sudah mencapai PR-AUC 0.985.
-2. **Evaluasi mengikuti urutan waktu.** Model dilatih dari masa lalu dan diuji pada masa depan. Data uji (*hold-out*) hanya dipakai satu kali, setelah pilihan model dibekukan.
-
-## Ringkasan hasil awal
-
-Skenario utama tanpa kolom saldo. CV = validasi silang berbasis waktu, 5 fold, pada periode latih (step 1–354). Hold-out = step 355–743.
-
-| Model | Peran | PR-AUC CV (rata-rata ± sd) | PR-AUC hold-out | ROC-AUC hold-out |
-|---|---|---|---|---|
-| Dummy (prior) | Referensi | 0.0019 ± 0.0010 | 0.0077 | 0.5000 |
-| Aturan `isFlaggedFraud` | Referensi | 0.0029 ± 0.0016 | 0.0107 | 0.5015 |
-| Logistic Regression | Baseline | 0.1986 ± 0.0177 | 0.3305 | 0.8714 |
-| Decision Tree | Kandidat | 0.2684 ± 0.1167 | 0.5240 | 0.8767 |
-| Random Forest | Kandidat | 0.3017 ± 0.1413 | 0.5616 | 0.9407 |
-| **Hist. Gradient Boosting** | **Terpilih** | **0.3727 ± 0.0398** | **0.5661** | **0.9424** |
-
-Pada hold-out, model terpilih menangkap 1,407 dari 4,258 fraud (recall 0.33) dengan precision 0.88. Hasil lengkap ada di `results/tabel_hasil_eksperimen.csv`, dan pembahasannya di laporan.
-
-> Skor nyaris sempurna pada notebook Pertemuan 4 (F1 Random Forest 0.985) **ditarik**. Skor itu berasal dari kolom saldo dan pembagian data acak, bukan dari kemampuan model. Penjelasannya ada di laporan bagian H.6–H.7.
-
-## Struktur repositori
-
-```
-├── README.md                         ← berkas ini
-├── requirements.txt                  ← versi paket yang dipakai
-├── UTS_Milestone1_PaySim.ipynb       ← notebook utama Milestone 1 (sumber semua angka)
-├── Project_Task_02_PaySim.ipynb      ← riwayat kerja Pertemuan 2–4 (bukan sumber angka laporan)
-├── results/                          ← dihasilkan notebook
-│   ├── tabel_hasil_eksperimen.csv    ← tabel hasil eksperimen awal (semua eksperimen E1–E6)
-│   ├── cv_per_fold.csv               ← skor setiap fold
-│   ├── holdout.csv                   ← hasil evaluasi akhir
-│   ├── metrics.json                  ← angka yang dikutip laporan
-│   └── ...                           ← tabel EDA, kualitas data, diagnosis
-
-```
+Fraud pada layanan mobile money sangat jarang. Pada dataset ini hanya 8.213 dari 6.362.620 transaksi. Aturan bawaan `isFlaggedFraud` hanya menandai 16 transaksi.
+Proyek ini menyelesaikannya sebagai klasifikasi biner dengan target `isFraud`. Metrik utamanya PR-AUC karena kelas sangat tidak seimbang.
+Rumusan lengkap ada di [docs/problem_formulation.md](docs/problem_formulation.md).
 
 ## Dataset
 
-| | |
-|---|---|
-| Nama | *Synthetic Financial Datasets For Fraud Detection* (PaySim), versi 2 |
-| Pembuat | Edgar Alonso Lopez-Rojas, Ahmad Elmir, Stefan Axelsson |
-| Sumber | https://www.kaggle.com/datasets/ealaxi/paysim1 |
-| Lisensi | CC BY-SA 4.0: boleh dipakai dan dibagikan dengan mencantumkan atribusi ke pembuat; karya turunan memakai lisensi yang sama |
-| Sitasi | Lopez-Rojas, E. A., Elmir, A., & Axelsson, S. (2016). PaySim: A financial mobile money simulator for fraud detection. *28th European Modeling and Simulation Symposium (EMSS)*, Larnaca, Cyprus. |
-| Berkas | `PS_20174392719_1491204439457_log.csv` (±494 MB, 6,362,620 baris, 11 kolom) |
-| SHA-256 | `16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b` |
+Synthetic Financial Datasets For Fraud Detection (PaySim) dari [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1). Isinya data simulasi, bukan transaksi nyata.
+Lingkup proyek adalah `TRANSFER` dan `CASH_OUT` (2.770.409 baris) karena semua fraud terjadi pada dua tipe ini.
+Kolom saldo tidak dipakai. File CSV (494 MB) tidak disertakan. Cara mengunduhnya ada di [data/README.md](data/README.md).
 
-CSV tidak disimpan di repositori karena ukurannya (`*.csv` ada di `.gitignore`, kecuali `results/*.csv`). Notebook mencari berkas dengan urutan berikut, jadi pilih salah satu cara:
+## Struktur folder
 
-1. **Variabel lingkungan:** isi `PAYSIM_CSV` dengan path lengkap ke CSV.
-2. **Folder proyek:** unduh dari Kaggle, ekstrak, lalu letakkan CSV di folder ini atau di `data/`.
-3. **Otomatis:** jika tidak ditemukan, notebook mengunduh versi 2 lewat `kagglehub`. Mungkin perlu akun atau token API Kaggle.
+```
+IF2116-ML-Project-B12/
+├── README.md
+├── requirements.txt
+├── docs/                 rumusan masalah, deskripsi dataset, referensi
+├── data/                 raw/, processed/, external/ (isi tidak disertakan) dan petunjuk unduh
+├── notebooks/            01 sampai 09b, serta milestone1/ (notebook UTS)
+├── src/                  modul preprocessing, fitur, model, evaluasi, visualisasi
+├── experiments/          skor per fold, percobaan tuning, dan file keputusan
+├── results/              figures/, tables/, evaluation/, error_analysis/
+├── models/               final_model/model_final.joblib dan model_config.json
+├── reports/              M1 sampai M7 dan final_report/ (PDF dan DOCX)
+└── reproducibility/      environment, random state, konfigurasi, cara menjalankan
+```
 
-Notebook mencetak SHA-256 berkas yang dibaca dan membandingkannya dengan nilai di atas.
+## Teknologi
 
-## Cara menjalankan
+Python 3.13, scikit-learn, XGBoost, LightGBM, SHAP, pandas, NumPy, dan Matplotlib. Versi lengkap ada di `requirements.txt`.
 
-**1. Siapkan lingkungan (Python 3.13)**
+## Tahapan proyek
+
+| Milestone | Isi | Notebook | Laporan |
+|---|---|---|---|
+| M1 | Perumusan masalah, EDA, baseline | `milestone1/`, `01` sampai `04` | [PDF](reports/M1/Laporan_Milestone_1.pdf) |
+| M2 | Model tambahan dan perbandingan | `05_candidate_models` | [PDF](reports/M2/Laporan_Milestone_2.pdf) |
+| M3 | Analisis dan rekayasa fitur | `05b_feature_experiments` | [PDF](reports/M3/Laporan_Milestone_3.pdf) |
+| M4 | Pendekatan lanjutan | `06_advanced_experiments` | [PDF](reports/M4/Laporan_Milestone_4.pdf) |
+| M5 | Evaluasi diagnostik | `06b_diagnostic_analysis` | [PDF](reports/M5/Laporan_Milestone_5.pdf) |
+| M6 | Tuning dan pemilihan model | `07_hyperparameter_tuning`, `08_model_comparison` | [PDF](reports/M6/Laporan_Milestone_6.pdf) |
+| M7 | Evaluasi akhir dan interpretasi | `09_final_model_evaluation`, `09b_test_shift_analysis` | [PDF](reports/M7/Laporan_Milestone_7.pdf) |
+| Final | Final Project Presentation Report | | [PDF](reports/final_report/Final_Project_Presentation_Report.pdf) |
+
+## Instalasi
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux/macOS
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**2. Siapkan dataset** (lihat bagian Dataset).
+## Menjalankan proyek
 
-**3. Jalankan notebook** dari awal sampai akhir dengan *Restart & Run All* di Jupyter atau VS Code, atau lewat terminal:
+1. Letakkan CSV PaySim di `data/raw/`.
+2. Jalankan `notebooks/03_preprocessing.ipynb` untuk membuat data olahan.
+3. Jalankan `notebooks/09_final_model_evaluation.ipynb` untuk melatih dan mengevaluasi model final.
 
-```bash
-pip install nbconvert
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 UTS_Milestone1_PaySim.ipynb
-```
+## Menjalankan ulang seluruh eksperimen
 
-Satu kali jalan memakan ±20–25 menit pada laptop Intel i7-13650HX (20 thread) dengan RAM 16 GB. Notebook menulis ulang seluruh isi `results/` dan `figures/`.
+Jalankan notebook sesuai urutan pada [reproducibility/run_instructions.md](reproducibility/run_instructions.md). Seed yang dipakai adalah 42 dan dijelaskan di [reproducibility/random_state.md](reproducibility/random_state.md).
 
+## Model final dan hasil evaluasi
 
-## Catatan penggunaan
+Model final adalah **Extra Trees** dengan 17 fitur. PR-AUC pada validasi silang 0,4753 ± 0,0586. Konfigurasinya ada di `models/model_config.json`.
 
-- **Urutan notebook:** bagian A–I pada notebook sama dengan bagian A–I pada laporan.
-- **Reproduksibilitas:** semua model memakai `random_state=42`. Random Forest dijalankan paralel, sehingga skornya bisa berbeda di sekitar desimal keenam antar-jalan (contoh: PR-AUC CV 0.3016738 vs 0.3016728). Ini tidak mengubah angka yang dilaporkan dengan empat desimal.
-- **Data uji sudah dipakai satu kali.** Pekerjaan setelah UTS harus mengambil semua keputusan (fitur, tuning, ambang) dari CV pada periode latih, dan baru mengevaluasi hold-out sekali lagi di akhir.
-- **`Project_Task_02_PaySim.ipynb`** disimpan sebagai riwayat. Hasil pemodelannya memakai kolom saldo dan pembagian acak, sehingga tidak dipakai lagi.
+Hasil pada data uji (step 355–743, 552.504 transaksi, 4.258 fraud):
 
-## Penggunaan alat bantu AI
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Final: Extra Trees | 0,1470 | 0,8990 | 0,0370 | 0,7461 | 0,0705 |
+| Baseline LR (M1) | 0,3305 | 0,8714 | 0,8750 | 0,1710 | 0,2861 |
+| HGB fitur S1 (M1) | 0,5672 | 0,9424 | 0,8387 | 0,3530 | 0,4969 |
+| Dummy (prior) | 0,0077 | 0,5000 | 0,0000 | 0,0000 | 0,0000 |
+| Aturan isFlaggedFraud | 0,0107 | 0,5015 | 1,0000 | 0,0031 | 0,0061 |
 
-Claude Code (Anthropic) dipakai sebagai alat bantu untuk memperbaiki kode, serta melakukan push ke GitHub. Seluruh angka berasal dari eksekusi notebook. Kelompok memeriksa hasilnya dan bertanggung jawab atas ketepatan isi, analisis, kode, dan hasil yang dikumpulkan.
+**Catatan penting.** Model final terbaik pada validasi silang, tetapi gagal pada data uji. Setelah step 400 volume transaksi turun drastis, dan fitur volume sistem membuat banyak transaksi normal ditandai sebagai fraud. Pada step 355–400 PR-AUC-nya masih 0,5682, sedangkan pada step 401–743 hanya 0,1224. Hasil ini dilaporkan apa adanya. Penjelasannya ada pada laporan Milestone 7.
 
+Data uji pernah dibuka pada Milestone 1 untuk menilai model Milestone 1. Semua pemilihan pada M2 sampai M6 memakai validasi silang pada data latih.
 
+## Lokasi hasil
 
+- Laporan: `reports/`
+- Slide presentasi: `reports/final_report/Final_Project_Presentation.pptx` dan versi PDF
+- Gambar dan tabel: `results/figures/` dan `results/tables/`
+- Evaluasi akhir: `results/evaluation/`
+- Analisis kesalahan: `results/error_analysis/`
+- Skor setiap eksperimen: `experiments/`
+
+## Keterbatasan
+
+Data PaySim adalah simulasi. Pola jam dan volumenya sangat teratur, sehingga kinerja pada transaksi nyata belum diketahui. Pembahasan lengkap ada pada laporan Milestone 7.

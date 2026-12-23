@@ -1,0 +1,37 @@
+{
+ "LR": {
+  "C": 10.0,
+  "class_weight": null
+ },
+ "RF": {
+  "min_samples_leaf": 5,
+  "max_samples": 0.2,
+  "max_features": 0.7,
+  "max_depth": 20,
+  "criterion": "entropy"
+ },
+ "ET": {
+  "min_samples_leaf": 5,
+  "max_samples": 0.2,
+  "max_features": 0.7,
+  "max_depth": 20,
+  "criterion": "entropy"
+ },
+ "HGB": {
+  "l2_regularization": 24.164826029897505,
+  "learning_rate": 0.10211806418789515,
+  "max_features": 0.7,
+  "max_iter": 100,
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 200
+ },
+ "XGB": {
+  "colsample_bytree": 1.0,
+  "learning_rate": 0.07282381417150983,
+  "max_leaves": 31,
+  "min_child_weight": 1,
+  "n_estimators": 300,
+  "reg_lambda": 43.772126903408555,
+  "subsample": 0.6
+ }
+}

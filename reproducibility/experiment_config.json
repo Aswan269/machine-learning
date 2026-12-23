@@ -1,0 +1,72 @@
+{
+  "project_id": "B12",
+  "random_state": 42,
+  "dataset": {
+    "nama": "PaySim v2",
+    "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+    "lingkup": [
+      "TRANSFER",
+      "CASH_OUT"
+    ],
+    "baris_lingkup": 2770409
+  },
+  "pembagian": {
+    "latih": "step 1-354",
+    "uji": "step 355-743",
+    "validasi": "5 fold waktu, jendela meluas",
+    "step_validasi": [
+      "42-159",
+      "160-205",
+      "206-254",
+      "255-306",
+      "307-354"
+    ]
+  },
+  "metrik_utama": "PR-AUC (average precision)",
+  "kolom_tidak_dipakai": [
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFlaggedFraud"
+  ],
+  "tuning": {
+    "LR": "Grid Search, 10 kombinasi",
+    "RF, ET, HGB, XGB": "Random Search, masing-masing 20 trial"
+  },
+  "file_keputusan": [
+    "experiments/feature_experiments/keputusan_m3.json",
+    "experiments/advanced_models/kandidat_m5.json",
+    "models/model_config.json"
+  ],
+  "model_final": {
+    "model": "ET",
+    "fitur": [
+      "amount",
+      "type",
+      "jam_sin",
+      "jam_cos",
+      "dest_n_sebelum",
+      "dest_baru",
+      "dest_total_sebelum",
+      "dest_rata_sebelum",
+      "rasio_amount_dest",
+      "dest_jeda",
+      "dest_n_transfer_sebelum",
+      "dest_n_cashout_sebelum",
+      "dest_n_24jam",
+      "orig_n_sebelum",
+      "volume_step_lalu",
+      "volume_24jam_lalu",
+      "amount_rel_tipe"
+    ],
+    "hyperparameter": {
+      "min_samples_leaf": 5,
+      "max_samples": 0.2,
+      "max_features": 0.7,
+      "max_depth": 20,
+      "criterion": "entropy"
+    },
+    "ambang_keputusan": 0.2557240039653832
+  }
+}

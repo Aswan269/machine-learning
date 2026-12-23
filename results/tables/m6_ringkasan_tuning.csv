@@ -1,0 +1,6 @@
+model,metode,hyperparameter,jumlah_trial,jumlah_pelatihan,menit
+LR,Grid Search,"C, class_weight",10,50,3.8265519162166735
+RF,Random Search,"max_depth, min_samples_leaf, max_features, max_samples, criterion",20,100,52.316777194233325
+ET,Random Search,"max_depth, min_samples_leaf, max_features, max_samples, criterion",20,100,12.015137173616662
+HGB,Random Search,"learning_rate, max_iter, max_leaf_nodes, min_samples_leaf, l2_regularization, max_features",20,100,15.047342823366671
+XGB,Random Search,"learning_rate, n_estimators, max_leaves, min_child_weight, reg_lambda, subsample, colsample_bytree",20,100,12.131148874449991

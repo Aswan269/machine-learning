@@ -1,0 +1,14 @@
+{
+ "FITUR_M3": [
+  "amount",
+  "type",
+  "jam_sin",
+  "jam_cos",
+  "dest_n_sebelum",
+  "dest_total_sebelum",
+  "rasio_amount_dest",
+  "dest_jeda",
+  "volume_step_lalu",
+  "amount_rel_tipe"
+ ]
+}

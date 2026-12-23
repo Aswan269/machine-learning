@@ -1,0 +1,23 @@
+{
+ "model": "HGB",
+ "fitur": [
+  "amount",
+  "type",
+  "jam_sin",
+  "jam_cos",
+  "dest_n_sebelum",
+  "dest_baru",
+  "dest_total_sebelum",
+  "dest_rata_sebelum",
+  "rasio_amount_dest",
+  "dest_jeda",
+  "dest_n_transfer_sebelum",
+  "dest_n_cashout_sebelum",
+  "dest_n_24jam",
+  "orig_n_sebelum",
+  "volume_step_lalu",
+  "volume_24jam_lalu",
+  "amount_rel_tipe"
+ ],
+ "alasan": "Tidak ada pendekatan tunggal yang unggul lebih dari galat bakunya atas HGB dengan 17 fitur Milestone 3. Soft voting naik 0,0130 (galat baku 0,0040), tetapi memakai tiga model dan waktu latih sekitar tiga kali lipat. HGB didiagnosis lebih dulu, lalu soft voting diuji lagi pada Milestone 6 dengan komponen yang sudah dituning."
+}
