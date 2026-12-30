@@ -53,7 +53,7 @@ Python 3.13, scikit-learn, XGBoost, LightGBM, SHAP, pandas, NumPy, dan Matplotli
 | M4 | Pendekatan lanjutan | `06_advanced_experiments` | [PDF](reports/M4/Laporan_Milestone_4.pdf) |
 | M5 | Evaluasi diagnostik | `06b_diagnostic_analysis` | [PDF](reports/M5/Laporan_Milestone_5.pdf) |
 | M6 | Tuning dan pemilihan model | `07_hyperparameter_tuning`, `08_model_comparison` | [PDF](reports/M6/Laporan_Milestone_6.pdf) |
-| M7 | Evaluasi akhir dan interpretasi | `09_final_model_evaluation`, `09b_test_shift_analysis` | [PDF](reports/M7/Laporan_Milestone_7.pdf) |
+| M7 | Laporan proyek lengkap, evaluasi akhir, dan interpretasi | `09_final_model_evaluation`, `09b_test_shift_analysis` | [PDF](reports/M7/Laporan_Milestone_7.pdf) |
 | Final | Final Project Presentation Report | | [PDF](reports/final_report/Final_Project_Presentation_Report.pdf) |
 
 ## Instalasi
